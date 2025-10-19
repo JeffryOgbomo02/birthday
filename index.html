@@ -1,0 +1,117 @@
+<!--
+Single-page Love Letter webpage (single-file).
+Edit the variable `message` to change the love letter text.
+Save this file as `love-letter.html` and open it in your browser.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Letter</title>
+  <style>
+    :root{
+      --paper-width: 800px;
+      --paper-height: 1122px;
+      --margin: 64px;
+      --paper-bg: #fffafc;
+      --paper-border: #f3d9df;
+      --text-color: #402020;
+      --accent: #9b4d61;
+    }
+    html,body{height:100%;}
+    body{
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: radial-gradient(circle at top left, #ffeef2 0%, #fce5ea 100%);
+      padding:40px;
+      color:var(--text-color);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .controls{max-width: var(--paper-width); margin: 0 auto 18px; display:flex; gap:12px; align-items:center;}
+    .controls button{padding:8px 12px; border-radius:8px; border:1px solid #f3d9df; background:#fff0f3; cursor:pointer; color:#9b4d61; font-weight:600}
+
+    .page{width: var(--paper-width); height: var(--paper-height); background: linear-gradient(180deg, var(--paper-bg), #fff); border:1px solid var(--paper-border); box-shadow: 0 8px 18px rgba(255,120,150,0.1); border-radius: 12px; padding: var(--margin); box-sizing: border-box; overflow: hidden; position: relative; margin: 0 auto;}
+
+    .paper-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px}
+    .sender{font-size:16px; font-weight:600; color:var(--accent)}
+    .date{font-size:14px; color:#8a6d74}
+
+    .recipient{margin: 18px 0 28px;}
+    .recipient .to{font-weight:700; font-size:18px;}
+
+    .content{white-space:pre-wrap; line-height:1.7; font-size:18px; font-style:italic;}
+
+    @media print{
+      body{background: white; padding:0}
+      .controls{display:none}
+      .page{box-shadow:none;border: none;border-radius:0;margin:0; width: auto; height: auto; padding: 1in;}
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div style="flex:1; font-size:14px; color:#9b4d61">Letter</div>
+    <button id="printBtn">Print / Save as PDF</button>
+    <button id="downloadBtn">Download HTML</button>
+  </div>
+
+  <section class="page" id="page">
+    <div class="paper-header">
+      <div class="sender" id="sender">Your Name</div>
+      <div class="date" id="date"></div>
+    </div>
+
+    <div class="recipient">
+      <div class="to" id="to">My Dearest</div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </section>
+
+  <script>
+    /* ============= EDIT THESE STRINGS ============= */
+
+    const senderName = "From Jeffry";
+    const recipientName = "To Hilda";
+
+    const message = `Dear Hilda, \n
+    I pray you are getting better, I want to write you this letter to express a few things that have been on my mind. \n
+    First, I want to say once again I pray you get better, I know God is by your side. I also do want to say that I really miss you \n
+    Now that these have been said I wan to tell you the real reason I am writing you this letter. I know this might not be the best time to talk about this but I know I have been terrible to you during this past week, I was rude and I hirt you by my reactions, and I know this must have hurt you a lot, especially coming from me. I wish I could show you how much this made me feel bad, hurting the person I love, especially right now, where I should be there for you even if not in the physical due to our current conditions. I wish I could show you how sorry and how bad I feel for what I did to you, I feel so terrible about it to the point where I cry about it, even as I am writing this letter, I am very sorry, for all the pain I have caused you, I really love you with all my heart, and I want to be that person you ca  rely on and trust at all times, I also want to be that person that can make you happy, I know I have a lot to work on, and I am trying everyday to be a better person, so I can one day be good enough to be your husband, and make you happy. \n
+    I am not expecting you to forgive me instantly, but I do hope one day we can be happy together as one, maybe with some pets which we are definitely not calling bumpmenot or wax, even though I still think those are cute names and kids 👀. \n
+    I love you so much, and once again I do pray you get well soon ❤️\n
+    Jeffry`;
+
+    /* ============= DO NOT EDIT BELOW ============= */
+
+    function setText(id, text){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.textContent = text;
+    }
+
+    document.getElementById('sender').textContent = senderName;
+    document.getElementById('to').textContent = recipientName;
+
+    const today = new Date();
+    document.getElementById('date').textContent = today.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+
+    setText('content', message);
+
+    document.getElementById('printBtn').addEventListener('click', ()=>{window.print();});
+
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'love-letter.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
